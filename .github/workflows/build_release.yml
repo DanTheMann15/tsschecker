@@ -16,7 +16,7 @@ env:
   LIBPLIST_VERSION: 2.8.1
   LIBIMOBILEDEVICE__GLUE_VERSION: 1.3.3
   LIBIRECOVERY_VERSION: 1.4.0
-  ZLIB_VERSION: 1.3.2
+  ZLIB_VERSION: 1.4
   WOLFSSL_VERSION: 5.9.4
   OPENSSL_VERSION: 3.5.10
   LIBCURL_VERSION: 8.24.0
@@ -109,6 +109,7 @@ jobs:
           { rm -f ${BUILD_SOURCE}/zlib-${ZLIB_VERSION}.tar.gz; \
             wget -nc -P ${BUILD_SOURCE} \
               https://github.com/madler/zlib/releases/download/v${ZLIB_VERSION}/zlib-${ZLIB_VERSION}.tar.gz; }
+          sleep 1
           tar xf ${BUILD_SOURCE}/zlib-${ZLIB_VERSION}.tar.gz -C ${BUILD_WORK}
 
           cd ${BUILD_WORK}/zlib-${ZLIB_VERSION}
