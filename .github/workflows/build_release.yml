@@ -109,7 +109,6 @@ jobs:
           { rm -f ${BUILD_SOURCE}/zlib-${ZLIB_VERSION}.tar.gz; \
             wget -nc -P ${BUILD_SOURCE} \
               https://github.com/madler/zlib/releases/download/v${ZLIB_VERSION}/zlib-${ZLIB_VERSION}.tar.gz; }
-          sleep 2
           tar xf ${BUILD_SOURCE}/zlib-${ZLIB_VERSION}.tar.gz -C ${BUILD_WORK}
 
           cd ${BUILD_WORK}/zlib-${ZLIB_VERSION}
