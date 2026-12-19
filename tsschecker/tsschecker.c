@@ -357,6 +357,10 @@ static struct bbdevice bbdevices[] = {
     {"iPad15,4",   3452763205, 4},   // iPad Air (11-inch, M3, Cellular)
     {"iPad15,5",   0, 0},            // iPad Air (13-inch, M3, Wi-Fi)
     {"iPad15,6",   3452763205, 4},   // iPad Air (13-inch, M3, Cellular)
+    {"iPad16,8",   0, 0},            // iPad Air (11-inch, M4, Wi-Fi)
+    {"iPad16,9",   4, 0},            // iPad Air (11-inch, M4, Cellular)
+    {"iPad16,10",  0, 0},            // iPad Air (13-inch, M4, Wi-Fi)
+    {"iPad16,11",  4, 0},            // iPad Air (13-inch, M4, Cellular)
 
     // iPad Pros
     {"iPad6,3",    0, 0},            // iPad Pro (9.7-inch, Wi-Fi)
@@ -395,6 +399,10 @@ static struct bbdevice bbdevices[] = {
     {"iPad16,4",   3452763205, 4},   // iPad Pro (11-inch, M4, Cellular)
     {"iPad16,5",   0, 0},            // iPad Pro (13-inch, M4, Wi-Fi)
     {"iPad16,6",   3452763205, 4},   // iPad Pro (13-inch, M4, Cellular)
+    {"iPad17,1",   0, 0},            // iPad Pro (11-inch, M5, Wi-Fi)
+    {"iPad17,2",   4, 0},            // iPad Pro (11-inch, M5, Cellular)
+    {"iPad17,3",   0, 0},            // iPad Pro (13-inch, M5, Wi-Fi)
+    {"iPad17,4",   4, 0},            // iPad Pro (11-inch, M5, Cellular)
 
     // Apple Watches
     {"Watch1,1",   0, 0},            // Apple Watch 1st gen (38mm)
@@ -465,6 +473,10 @@ static struct bbdevice bbdevices[] = {
     {"AudioAccessory1,2",   0, 0},   // HomePod 1st gen (2018)
     {"AudioAccessory5,1",   0, 0},   // HomePod mini
     {"AudioAccessory6,1",   0, 0},   // HomePod 2nd gen
+
+    // HomeViews
+    {"HomeAccessory17,1",   0, 0},   // HomeView
+    {"HomeAccessory17,2",   0, 0},   // HomeView (Wall Mounted)
 
     // Apple TVs
     {"AppleTV1,1",   0, 0},  // 1st gen
@@ -1106,9 +1118,6 @@ int tss_request_add_custom_cryptex_tags(plist_t request, plist_t parameters)
     if ((strstr(key, "Cryptex") == 0)) {
       continue;
     }
-    if ((strstr(key, "Rap") == 0)) {
-      continue;
-    }
 
     plist_t info_dict = plist_dict_get_item(manifest_entry, "Info");
     if (!info_dict) {
@@ -1603,8 +1612,11 @@ int isManifestBufSignedForDevice(char *buildManifestBuffer, t_devicevals *devVal
                                         || !strcasecmp(devVals->deviceBoard, "j86map") || !strcasecmp(devVals->deviceBoard, "j87map")
                                         || !strcasecmp(devVals->deviceBoard, "j96ap") || !strcasecmp(devVals->deviceBoard, "j97ap")
                                         || !strcasecmp(devVals->deviceBoard, "j81ap") || !strcasecmp(devVals->deviceBoard, "j82ap")
+                                        || !strcasecmp(devVals->deviceBoard, "j707ap") || !strcasecmp(devVals->deviceBoard, "j708ap")
                                         || !strcasecmp(devVals->deviceBoard, "j717ap") || !strcasecmp(devVals->deviceBoard, "j718ap")
                                         || !strcasecmp(devVals->deviceBoard, "j720ap") || !strcasecmp(devVals->deviceBoard, "j721ap")
+                                        || !strcasecmp(devVals->deviceBoard, "j737ap") || !strcasecmp(devVals->deviceBoard, "j738ap")
+                                        || !strcasecmp(devVals->deviceBoard, "j490ap") || !strcasecmp(devVals->deviceBoard, "j491ap")
                                         || !strcasecmp(devVals->deviceBoard, "j42dap") || !strcasecmp(devVals->deviceBoard, "j105aap")
                                         || !strcasecmp(devVals->deviceBoard, "j305ap") || !strcasecmp(devVals->deviceBoard, "j255ap"))) {
                 save_apticket3 = false;
@@ -1630,6 +1642,9 @@ int isManifestBufSignedForDevice(char *buildManifestBuffer, t_devicevals *devVal
                                         || !strcasecmp(devVals->deviceModel, "iPad16,1") || !strcasecmp(devVals->deviceModel, "iPad16,2")
                                         || !strcasecmp(devVals->deviceModel, "iPad16,3") || !strcasecmp(devVals->deviceModel, "iPad16,4")
                                         || !strcasecmp(devVals->deviceModel, "iPad16,5") || !strcasecmp(devVals->deviceModel, "iPad16,6")
+                                        || !strcasecmp(devVals->deviceModel, "iPad16,8") || !strcasecmp(devVals->deviceModel, "iPad16,9")
+                                        || !strcasecmp(devVals->deviceModel, "iPad16,10") || !strcasecmp(devVals->deviceModel, "iPad16,11")
+                                        || !strcasecmp(devVals->deviceModel, "HomeAccessory17,1") || !strcasecmp(devVals->deviceModel, "HomeAccessory17,2")
                                         || !strcasecmp(devVals->deviceModel, "Appletv5,3") || !strcasecmp(devVals->deviceModel, "Appletv6,2")
                                         || !strcasecmp(devVals->deviceModel, "Appletv11,1") || !strcasecmp(devVals->deviceModel, "Appletv14,1"))) {
                 save_apticket3 = false;
